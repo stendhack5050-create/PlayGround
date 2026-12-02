@@ -1,41 +1,287 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Frontier Command</title>
-<style>
-:root{--ink:#10140f;--cream:#e8e0c7;--lime:#d9f44a;--green:#173d27;--panel:#1b231b;--red:#d85a44}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent} body{margin:0;background:#11150f;color:var(--cream);font-family:"Trebuchet MS",Arial,sans-serif;overflow:hidden;height:100dvh}
-#app{height:100dvh;display:grid;grid-template-rows:68px 1fr 172px}.top{display:flex;align-items:center;gap:12px;padding:8px 18px;border-bottom:2px solid #070907;background:linear-gradient(90deg,#20291d,#11150f)}
-.logo{width:52px;height:52px;border:3px solid var(--lime);border-radius:50%;display:grid;place-items:center;transform:rotate(-4deg);background:#d9f44a;box-shadow:0 0 0 3px #111}.logo:before{content:"★";color:#173d27;font-size:30px}.title{font-weight:900;letter-spacing:2px;text-transform:uppercase;font-size:18px}.title small{display:block;color:#9faa91;font-size:10px;letter-spacing:4px}.stats{margin-left:auto;display:flex;gap:8px}.stat{min-width:92px;border:1px solid #536044;background:#171d16;padding:7px 9px;border-radius:4px}.stat b{display:block;color:var(--lime);font-size:17px}.stat span{font-size:9px;text-transform:uppercase;letter-spacing:1.5px;color:#aab39e}
-#world{position:relative;overflow:hidden;background:#28351f}.map{position:absolute;inset:0;background:radial-gradient(circle at 25% 40%,rgba(216,244,74,.08),transparent 22%),linear-gradient(135deg,#405137 0 48%,#35452f 48% 100%);background-size:100% 100%,55px 55px}.map:after{content:"";position:absolute;inset:0;background:linear-gradient(155deg,transparent 48%,rgba(232,224,199,.12) 49%,transparent 51%) 0 0/170px 170px;pointer-events:none}
-.node{position:absolute;width:78px;height:78px;border-radius:50%;border:4px solid #d8d1b5;background:#40523b;transform:translate(-50%,-50%);display:grid;place-items:center;color:#fff;font-weight:900;box-shadow:0 7px 0 #1b2618,0 12px 18px #0d110b55;cursor:pointer;transition:.16s;z-index:3}.node:hover{transform:translate(-50%,-50%) scale(1.06)}.node.locked{filter:grayscale(.8);opacity:.62}.node.enemy{background:#71382e;border-color:#be7765}.node.selected{outline:4px solid var(--lime);outline-offset:5px}.node .nicon{font-size:27px}.node .ncount{position:absolute;bottom:-10px;right:-9px;width:30px;height:30px;border-radius:50%;background:var(--lime);color:#172115;border:2px solid #10140f;display:grid;place-items:center;font-size:12px}.enemy .ncount{background:#e8a38e}.road{position:absolute;height:5px;background:#aeb58a;transform-origin:0 50%;box-shadow:0 2px 0 #4b5439;z-index:1}.road.done{background:var(--lime)}
-.bottom{border-top:2px solid #070907;background:#151a14;display:grid;grid-template-columns:240px 1fr 220px;gap:10px;padding:12px 18px}.brief,.objective,.actions{border:1px solid #3e4937;border-radius:5px;background:#1b2119;padding:10px}.brief h3,.objective h3{margin:0 0 7px;font-size:11px;text-transform:uppercase;letter-spacing:2px;color:#96a189}.brief p{margin:0;font-size:13px;line-height:1.35}.objective{display:grid;grid-template-rows:auto 1fr}.mission-row{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid #30382d;font-size:12px}.mission-row:last-child{border:0}.check{width:18px;height:18px;border:1px solid #78866d;border-radius:50%;display:grid;place-items:center}.check.done{background:var(--lime);color:#172115;border-color:var(--lime)}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.action{border:1px solid #697459;background:#252f23;color:var(--cream);border-radius:4px;font-weight:900;text-transform:uppercase;font-size:11px;letter-spacing:1px;cursor:pointer}.action.primary{background:var(--lime);color:#172115;border-color:var(--lime)}.action:disabled{opacity:.35;cursor:not-allowed}.action span{display:block;font-size:18px;margin-bottom:2px}
-.toast{position:absolute;left:50%;top:88px;transform:translateX(-50%) translateY(-20px);background:#e8e0c7;color:#172115;padding:10px 16px;border-radius:4px;font-weight:900;opacity:0;transition:.25s;z-index:20}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-#overlay{position:absolute;inset:68px 0 172px;z-index:30;background:#10150fde;display:none;place-items:center;text-align:center}.overlay-card{border:2px solid var(--lime);padding:30px 38px;background:#1b231b;max-width:420px}.overlay-card h1{margin:0 0 8px;text-transform:uppercase}.overlay-card p{color:#bcc4b1}.overlay-card button{border:0;background:var(--lime);color:#172115;padding:13px 24px;font-weight:900;text-transform:uppercase}
-@media(max-width:700px){#app{grid-template-rows:58px 1fr 148px}.top{padding:6px 8px}.logo{width:44px;height:44px}.title{font-size:14px}.stats{gap:4px}.stat{min-width:58px;padding:5px}.stat b{font-size:14px}.stat span{font-size:7px}.bottom{grid-template-columns:1fr 86px;padding:7px;gap:6px}.objective{display:none}.brief{padding:8px}.brief p{font-size:11px}.actions{grid-template-columns:1fr;grid-template-rows:1fr 1fr}.action{font-size:9px}.action span{display:inline;font-size:13px;margin-right:4px}.node{width:60px;height:60px}.node .nicon{font-size:21px}.node .ncount{width:25px;height:25px}.toast{top:66px}#overlay{inset:58px 0 148px}}
-</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#0b110d" />
+  <meta name="description" content="CONQUER — a mobile-first war of four banners. Deploy, invade, fortify, and take the Shattered Crown." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230b110d'/%3E%3Cpath d='M26 8h12v16h16v12H38v20H26V36H8V24h18Z' fill='%23d3ad58'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%230b110d'/%3E%3C/svg%3E" />
+  <title>CONQUER — Four Banners, One Crown</title>
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
-<body><div id="app"><header class="top"><div class="logo"></div><div class="title">Frontier <small>Command</small></div><div class="stats"><div class="stat"><b id="supplies">120</b><span>Supplies</span></div><div class="stat"><b id="turn">04</b><span>Turn</span></div></div></header>
-<main id="world"><div class="map" id="map"></div><div class="toast" id="toast">Territory secured</div></main>
-<footer class="bottom"><section class="brief"><h3>Commander brief</h3><p id="brief">Select a territory, then advance or fortify it.</p></section><section class="objective"><h3>Campaign objectives</h3><div class="mission-row"><span class="check" id="check1">✓</span> Capture 4 territories</div><div class="mission-row"><span class="check" id="check2">✓</span> Fortify 2 positions</div><div class="mission-row"><span class="check" id="check3">✓</span> Reach the final redoubt</div></section><section class="actions"><button class="action primary" id="advance"><span>⚔</span>Advance</button><button class="action" id="fortify"><span>◆</span>Fortify</button></section></footer></div>
-<div id="overlay"><div class="overlay-card"><h1 id="endTitle">Sector secured</h1><p id="endText">The frontier is yours.</p><button id="restart">Command again</button></div></div>
-<script>
-const positions=[[12,68],[28,46],[44,68],[55,38],[68,61],[82,40],[91,20]];
-let state={supplies:120,turn:4,captured:[0],fortified:[],selected:0,ended:false};
-const names=['Outpost 1','Crossing','Stone Field','Depot','Ridge','Citadel','Redoubt'];
-const map=document.getElementById('map');
-function road(a,b,done){const A=positions[a],B=positions[b],rect=map.getBoundingClientRect(),x1=rect.width*A[0]/100,y1=rect.height*A[1]/100,x2=rect.width*B[0]/100,y2=rect.height*B[1]/100,dx=x2-x1,dy=y2-y1,len=Math.sqrt(dx*dx+dy*dy),ang=Math.atan2(dy,dx)*180/Math.PI;const r=document.createElement('div');r.className='road'+(done?' done':'');r.style.left=x1+'px';r.style.top=y1+'px';r.style.width=len+'px';r.style.height='5px';r.style.transform=`rotate(${ang}deg)`;map.appendChild(r)}
-function draw(){map.querySelectorAll('.node,.road').forEach(e=>e.remove());for(let i=0;i<positions.length-1;i++){road(i,i+1,state.captured.includes(i)&&state.captured.includes(i+1))}positions.forEach((p,i)=>{const n=document.createElement('button');n.className='node'+(i>0&&!isLinked(i)?' locked':'')+(i>0&&!state.captured.includes(i)?' enemy':'')+(state.selected===i?' selected':'');n.style.left=p[0]+'%';n.style.top=p[1]+'%';n.title=names[i];n.innerHTML=`<span class="nicon">${i===6?'♜':i===1?'⚑':i===3?'◆':i===5?'⬟':'⚔'}</span><span class="ncount">${state.captured.includes(i)?(state.fortified.includes(i)?'IV':'OK'):([0,1,3,2,3,4,5][i])}</span>`;n.onclick=()=>select(i);map.appendChild(n)});document.getElementById('supplies').textContent=state.supplies;document.getElementById('turn').textContent=String(state.turn).padStart(2,'0');updateObjectives()}
-function isLinked(i){return i===0||state.captured.includes(i-1)}
-function select(i){if(!isLinked(i)){toast('Secure the adjacent territory first');return}state.selected=i;document.getElementById('brief').textContent=state.captured.includes(i)?`${names[i]} is under your control. Fortify it or advance.`:`${names[i]} is defended. Advance to secure the position.`;draw()}
-function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');clearTimeout(el.timer);el.timer=setTimeout(()=>el.classList.remove('show'),1500)}
-function updateObjectives(){document.getElementById('check1').className='check'+(state.captured.length>=4?' done':'');document.getElementById('check2').className='check'+(state.fortified.length>=2?' done':'');document.getElementById('check3').className='check'+(state.captured.includes(6)?' done':'')}
-document.getElementById('advance').onclick=()=>{if(state.ended)return;const i=state.selected;if(!isLinked(i)){toast('Territory not connected');return}if(state.captured.includes(i)){toast('Territory already secured');return}if(state.supplies<20){toast('Not enough supplies');return}state.supplies-=20;state.captured.push(i);state.turn++;toast(i===6?'Redoubt captured — campaign won!':`${names[i]} secured`);draw();if(i===6)end(true)};
-document.getElementById('fortify').onclick=()=>{const i=state.selected;if(!state.captured.includes(i)){toast('Capture this territory first');return}if(state.fortified.includes(i)){toast('Already fortified');return}if(state.supplies<15){toast('Not enough supplies');return}state.supplies-=15;state.fortified.push(i);state.turn++;toast(`${names[i]} fortified`);draw();if(state.turn>=20&&!state.captured.includes(6))end(false)};
-function end(win){state.ended=true;const o=document.getElementById('overlay');document.getElementById('endTitle').textContent=win?'Sector secured':'Campaign stalled';document.getElementById('endText').textContent=win?'Your advance broke through the final redoubt.':'The campaign ran out of time. Rally and try again.';o.style.display='grid'}
-document.getElementById('restart').onclick=()=>location.reload();
-window.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowDown')select(Math.min(state.selected+1,6));if(e.key==='ArrowLeft'||e.key==='ArrowUp')select(Math.max(state.selected-1,0));if(e.key==='Enter')document.getElementById('advance').click();if(e.key==='f')document.getElementById('fortify').click()});
-draw();
-</script></body></html>
+<body>
+  <canvas id="embers" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ═══════════════════ MENU ═══════════════════ -->
+  <section id="menu" class="screen menu is-active" aria-label="Main menu">
+    <div class="menu-atmosphere" aria-hidden="true">
+      <div class="menu-orbit orbit-a"></div>
+      <div class="menu-orbit orbit-b"></div>
+      <svg class="menu-compass" viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" stroke-width=".7"/>
+        <circle cx="100" cy="100" r="66" fill="none" stroke="currentColor" stroke-width=".4" stroke-dasharray="2 5"/>
+        <path d="M100 8 108 92 192 100 108 108 100 192 92 108 8 100 92 92Z" fill="currentColor" opacity=".45"/>
+        <path d="M100 40 106 94 160 100 106 106 100 160 94 106 40 100 94 94Z" fill="#0b110d"/>
+        <circle cx="100" cy="100" r="4" fill="currentColor"/>
+      </svg>
+    </div>
+
+    <div class="menu-inner">
+      <div class="menu-hero">
+        <div class="kicker"><span class="kicker-line"></span>A MOBILE CAMPAIGN<span class="kicker-line"></span></div>
+        <h1 class="title">CONQUER</h1>
+        <p class="title-sub">Four banners. One continent. No mercy.</p>
+
+        <div class="banner-parade" id="bannerParade" aria-hidden="true"></div>
+
+        <div class="hero-copy">
+          <p>The Crown lies shattered. The old roads are empty, the harvests are burning, and four houses sharpen their blades for the same pale throne.</p>
+          <p class="hero-small">Take a banner. Hold your homeland. Break the others.</p>
+        </div>
+
+        <div class="campaign-facts">
+          <div><b>32</b><span>provinces</span></div>
+          <div><b>4</b><span>houses</span></div>
+          <div><b>1</b><span>crown</span></div>
+        </div>
+      </div>
+
+      <div class="menu-choose">
+        <div class="choose-head">
+          <span class="section-number">01</span>
+          <div>
+            <h2>Choose your banner</h2>
+            <p>Each house begins with six provinces and four reserves a turn.</p>
+          </div>
+        </div>
+
+        <div class="faction-grid" id="factionGrid" role="listbox" aria-label="Choose a faction"></div>
+
+        <div class="selection-detail" id="selectionDetail">
+          <div class="selection-seal" id="selectionSeal" aria-hidden="true"></div>
+          <div class="selection-text">
+            <span class="selection-kicker" id="selectionKicker">THE VERDANT CROSS</span>
+            <h3 id="selectionName">Verdant Cross</h3>
+            <p id="selectionLore">Patient keepers of the old wood.</p>
+          </div>
+          <div class="selection-meta">
+            <span>HOMELAND</span>
+            <b id="selectionHome">Verdant March</b>
+            <small>+2 reserves when held whole</small>
+          </div>
+        </div>
+
+        <button id="startBtn" class="btn btn-primary btn-large" type="button">
+          <span>Take the field</span>
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </button>
+
+        <div class="menu-foot">
+          <button id="resumeBtn" class="text-btn" type="button" hidden>Resume campaign</button>
+          <button id="howBtn" class="text-btn" type="button">How to play</button>
+          <button id="menuSoundBtn" class="text-btn sound-label" type="button">Sound on</button>
+        </div>
+      </div>
+    </div>
+    <p class="menu-note">Designed for one thumb · progress saves between rounds</p>
+  </section>
+
+  <!-- ═══════════════════ GAME ═══════════════════ -->
+  <section id="game" class="screen game" aria-label="Campaign map">
+    <header class="topbar">
+      <div class="player-identity">
+        <div class="crest" id="playerCrest" aria-hidden="true"></div>
+        <div class="identity-copy">
+          <span class="eyebrow">YOUR BANNER</span>
+          <h2 id="playerFactionName">Verdant Cross</h2>
+        </div>
+      </div>
+
+      <div class="topstats">
+        <div class="topstat"><span>HOLDS</span><b id="provCount">6</b></div>
+        <div class="topstat"><span>SWORDS</span><b id="armyCount">24</b></div>
+      </div>
+
+      <div class="top-actions">
+        <button id="soundBtn" class="icon-btn" type="button" aria-label="Toggle sound" title="Toggle sound">♪</button>
+        <button id="pauseBtn" class="icon-btn" type="button" aria-label="Pause campaign" title="Pause">☰</button>
+      </div>
+    </header>
+
+    <div class="enemybar" id="enemyBar" aria-label="Rival houses"></div>
+
+    <main class="stage">
+      <div class="board-shell">
+        <div class="campaign-ledger" id="campaignLedger">
+          <div class="ledger-item">
+            <span>WAR CHEST</span>
+            <b id="ledgerIncome">+4</b>
+            <small>per turn</small>
+          </div>
+          <div class="ledger-item" id="ledgerHomeItem">
+            <span>HOMELAND</span>
+            <b id="ledgerHome">6/6</b>
+            <small>+2 held whole</small>
+          </div>
+          <div class="ledger-item" id="ledgerCrownItem">
+            <span>CROWNWAY</span>
+            <b id="ledgerCrown">0/8</b>
+            <small>+3 held whole</small>
+          </div>
+        </div>
+        <div class="board-frame">
+          <svg id="board" viewBox="0 0 800 720" preserveAspectRatio="xMidYMid meet" role="application" aria-label="Map of the Shattered Crown. Tap a province to command it."></svg>
+        </div>
+        <div class="turn-banner" id="turnBanner" aria-live="polite"></div>
+        <div class="toasts" id="toasts" aria-live="polite"></div>
+        <div class="dispatch-strip">
+          <span class="dispatch-mark" aria-hidden="true">◆</span>
+          <span class="dispatch-label">DISPATCH</span>
+          <span class="dispatch-text" id="dispatchText">The Shattered Crown waits. Deploy your reserves.</span>
+        </div>
+      </div>
+    </main>
+
+    <footer class="dock" id="dock">
+      <div class="dock-main">
+        <div class="phase-copy">
+          <span class="phase-kicker" id="phaseKicker">ROUND 1 · REINFORCE</span>
+          <h3 id="phaseLabel">Deploy reserves</h3>
+          <p id="hint">Tap your provinces to place reserves.</p>
+        </div>
+        <div class="reserve" id="reserveBox">
+          <span>RESERVE</span>
+          <b id="poolCount">4</b>
+        </div>
+      </div>
+      <div class="dock-actions">
+        <button id="autoBtn" class="btn btn-ghost" type="button">Auto</button>
+        <button id="endPhase" class="btn btn-primary" type="button">To battle</button>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ═══════════════════ BATTLE ═══════════════════ -->
+  <div id="battleModal" class="modal battle-modal" hidden>
+    <div class="modal-backdrop" data-close-battle></div>
+    <div class="panel battle-panel" role="dialog" aria-modal="true" aria-labelledby="battleTitle">
+      <div class="panel-ornament top" aria-hidden="true"></div>
+      <div class="battle-head">
+        <div>
+          <span class="eyebrow">CLASH OF ARMS</span>
+          <h2 id="battleTitle">Battle for Thornwick</h2>
+        </div>
+        <div class="round-seal"><span>ROUND</span><b id="battleRound">1</b></div>
+      </div>
+
+      <div class="duel">
+        <div class="duel-side attacker">
+          <div class="duel-flag" id="attackerFlag"></div>
+          <span class="duel-role">ATTACKER</span>
+          <h3 id="attackerName">Verdant Cross</h3>
+          <div class="duel-force"><span>SWORDS</span><b id="attackerCount">4</b></div>
+          <div class="dice-row" id="attackerDice" aria-label="Attacker dice"></div>
+        </div>
+
+        <div class="duel-center" aria-hidden="true">
+          <span></span><b>VS</b><span></span>
+        </div>
+
+        <div class="duel-side defender">
+          <div class="duel-flag" id="defenderFlag"></div>
+          <span class="duel-role">DEFENDER</span>
+          <h3 id="defenderName">Crimson Eagle</h3>
+          <div class="duel-force"><span>SWORDS</span><b id="defenderCount">2</b></div>
+          <div class="dice-row" id="defenderDice" aria-label="Defender dice"></div>
+        </div>
+      </div>
+
+      <p class="battle-message" id="battleMessage">The lines are drawn. Choose your moment.</p>
+
+      <div class="battle-actions">
+        <button id="withdrawBtn" class="btn btn-ghost" type="button">Withdraw</button>
+        <button id="chargeBtn" class="btn btn-primary" type="button">Charge!</button>
+      </div>
+      <p class="battle-note">Highest die wins each pairing. Ties go to the defender.</p>
+      <div class="panel-ornament bottom" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ HELP ═══════════════════ -->
+  <div id="helpModal" class="modal" hidden>
+    <div class="modal-backdrop" data-close-help></div>
+    <div class="panel help-panel" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+      <div class="help-head">
+        <div>
+          <span class="eyebrow">FIELD ORDERS</span>
+          <h2 id="helpTitle">How to conquer</h2>
+        </div>
+        <button class="close-btn" type="button" data-close-help aria-label="Close help">×</button>
+      </div>
+
+      <ol class="rules">
+        <li>
+          <span class="rule-icon">I</span>
+          <div><h3>Reinforce</h3><p>At the start of your turn, tap your provinces to deploy reserves. Every 4 provinces earns +1; holding your whole homeland earns +2 more.</p></div>
+        </li>
+        <li>
+          <span class="rule-icon">II</span>
+          <div><h3>Invade</h3><p>Tap one of your provinces with 2+ swords, then tap a bordering enemy. Roll up to 3 attack dice against up to 2 defence dice.</p></div>
+        </li>
+        <li>
+          <span class="rule-icon">III</span>
+          <div><h3>Fortify</h3><p>Move one army once per turn between adjacent provinces. Then end your turn and watch the rival houses move.</p></div>
+        </li>
+        <li>
+          <span class="rule-icon">IV</span>
+          <div><h3>Rule</h3><p>Take the whole continent. If your last province falls, your campaign is over. The central Crownway is worth +3 reserves.</p></div>
+        </li>
+      </ol>
+
+      <div class="help-tip"><b>Tip</b> Keep a sword behind your front line. A strong province with no reserves is a gift to your neighbours.</div>
+      <button class="btn btn-primary btn-full" type="button" data-close-help>Back to the war</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ PAUSE ═══════════════════ -->
+  <div id="pauseModal" class="modal" hidden>
+    <div class="modal-backdrop" data-close-pause></div>
+    <div class="panel pause-panel" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+      <span class="eyebrow">CAMPAIGN</span>
+      <h2 id="pauseTitle">The war waits</h2>
+      <p>Your banners hold the line while you are away.</p>
+      <div class="pause-actions">
+        <button id="resumeGameBtn" class="btn btn-primary btn-full" type="button">Return to the map</button>
+        <button id="pauseHelpBtn" class="btn btn-ghost btn-full" type="button">How to play</button>
+        <button id="pauseSoundBtn" class="btn btn-ghost btn-full" type="button">Sound: on</button>
+        <button id="restartBtn" class="btn btn-danger btn-full" type="button">Abandon &amp; restart</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ RESULT ═══════════════════ -->
+  <div id="resultModal" class="modal result-modal" hidden>
+    <div class="modal-backdrop"></div>
+    <div class="panel result-panel" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+      <div class="result-flag" id="resultFlag" aria-hidden="true"></div>
+      <span class="eyebrow" id="resultKicker">THE CONTINENT IS YOURS</span>
+      <h2 id="resultTitle">Victory</h2>
+      <p id="resultCopy">The four roads lead to one throne. Your banner flies over every province.</p>
+      <div class="result-stats">
+        <div><b id="resultProvinces">32</b><span>provinces</span></div>
+        <div><b id="resultRound">9</b><span>rounds</span></div>
+        <div><b id="resultBattles">21</b><span>battles</span></div>
+      </div>
+      <div class="result-actions">
+        <button id="rematchBtn" class="btn btn-primary btn-full" type="button">Fight again</button>
+        <button id="menuReturnBtn" class="btn btn-ghost btn-full" type="button">Choose another banner</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="rotate-note" aria-hidden="true">Turn your device upright to command the map.</div>
+
+  <script src="game.js?v=7"></script>
+</body>
+</html>
